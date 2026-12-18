@@ -26,7 +26,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  FLUTTER_VERSION: 3.47.4
+  FLUTTER_VERSION: 3.50.3
 
 jobs:
   # The runs of the iOS and macOS jobs: [1] unless dispatched with `repeat`.
@@ -66,15 +66,6 @@ jobs:
         run: flutter analyze --fatal-infos
       - name: Unit tests (VM)
         run: flutter test --coverage
-      # The runner image's Chrome is whatever stable was when the image was
-      # built: image 20261214's 159.0.8154.58 hung the Wasm tests after
-      # compiling. Update to today's stable first. Chrome for Testing would
-      # pin a version but has no speech voices on Linux, which these tests need.
-      - name: Chrome, current stable
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq --only-upgrade google-chrome-stable
-          google-chrome --version
       - name: Unit and engine tests (Chrome)
         run: tool/web_test.sh
       - name: Unit and engine tests (Chrome, Wasm)

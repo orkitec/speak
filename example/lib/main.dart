@@ -1,6 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+// material_ui would need Flutter 3.50; the example runs on every Flutter
+// speak supports (3.38 and up).
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:speak/speak.dart';
 
