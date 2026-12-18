@@ -27,6 +27,10 @@ concurrency:
 
 env:
   FLUTTER_VERSION: 3.47.4
+  # The browser tests run in Chrome for Testing at this version, not the
+  # runner image's Chrome, which changes every week: image 20261214's
+  # 159.0.8154.58 hung the Wasm tests after compiling. Raise it on purpose.
+  CHROME_VERSION: 159.0.8154.107
 
 jobs:
   # The runs of the iOS and macOS jobs: [1] unless dispatched with `repeat`.
@@ -66,9 +70,21 @@ jobs:
         run: flutter analyze --fatal-infos
       - name: Unit tests (VM)
         run: flutter test --coverage
+      - name: Chrome for Testing
+        id: chrome
+        run: |
+          out="$(npx --yes @puppeteer/browsers@3.3.0 install "chrome@$CHROME_VERSION" --path "$RUNNER_TEMP/browsers")"
+          line="$(echo "$out" | tail -n 1)"
+          path="${line#* }"
+          "$path" --version
+          echo "path=$path" >> "$GITHUB_OUTPUT"
       - name: Unit and engine tests (Chrome)
+        env:
+          CHROME: ${{ steps.chrome.outputs.path }}
         run: tool/web_test.sh
       - name: Unit and engine tests (Chrome, Wasm)
+        env:
+          CHROME: ${{ steps.chrome.outputs.path }}
         run: tool/web_test.sh --wasm
       - name: Publish (dry run)
         run: dart pub publish --dry-run
