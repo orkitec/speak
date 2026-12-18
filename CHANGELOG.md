@@ -1,3 +1,8 @@
+## 0.2.5
+
+- The package's homepage is now the article on why it exists and what it
+  fixes, linked from the README too.
+
 ## 0.2.4
 
 - iOS: the audio session is set up and given back off the main thread, and

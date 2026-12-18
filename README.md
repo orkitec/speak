@@ -32,6 +32,10 @@ await speak('Turn left now.', queue: SpeakQueue.interrupt);
   `TextToSpeech` through JNI, the web uses the Web Speech API. See
   [How it works](#how-it-works) for what is compiled for you.
 
+Why it exists, and what went wrong with spoken turn directions over music
+and Bluetooth before it did:
+[Why I wrote my own text-to-speech package for Flutter](https://velorki.com/blog/speak-text-to-speech-for-flutter).
+
 | Platform | Support |
 | --- | --- |
 | iOS 13+ | AVSpeechSynthesizer, AVAudioSession |
