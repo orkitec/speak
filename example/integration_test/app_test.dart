@@ -1,5 +1,8 @@
 // Drives the demo app: the voices load, Stop interrupts, and Speak speaks and
 // logs the outcome.
+// material_ui would need Flutter 3.50; the example runs on every Flutter
+// speak supports (3.38 and up).
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
