@@ -1,4 +1,6 @@
 version: 2
+# A release has to be a week old before it is offered: long enough for a
+# hijacked or broken one to be noticed. Security updates skip the wait.
 updates:
   # The package and the example app, one grouped pull request a week; CI
   # runs every platform on it before it is merged.
@@ -6,6 +8,8 @@ updates:
     directories: ["/", "/example"]
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       dart:
         patterns: ["*"]
@@ -13,3 +17,5 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 7
